@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hapus Pelanggan</title>
+</head>
+<body>
+    <h1>Hapus Pelanggan "{{ pelanggan.nama }}"?</h1>
+    <p>Email: {{ pelanggan.email }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Ya, Hapus</button>
+    </form>
+    <p><a href="{% url 'accounts:daftar_pelanggan' %}">Batal</a></p>
+</body>
+</html>

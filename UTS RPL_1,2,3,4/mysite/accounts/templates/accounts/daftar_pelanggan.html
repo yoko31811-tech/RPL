@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Pelanggan</title>
+</head>
+<body>
+    <h1>Daftar Pelanggan</h1>
+    <p><a href="{% url 'accounts:tambah_pelanggan' %}">+ Tambah Pelanggan</a></p>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>ID</th><th>Nama</th><th>Email</th><th>Telepon</th><th>Aksi</th>
+        </tr>
+        {% for p in pelanggan_list %}
+        <tr>
+            <td>{{ p.id_pelanggan }}</td>
+            <td>{{ p.nama }}</td>
+            <td>{{ p.email }}</td>
+            <td>{{ p.telepon }}</td>
+            <td>
+                <a href="{% url 'accounts:edit_pelanggan' p.id_pelanggan %}">Edit</a> |
+                <a href="{% url 'accounts:hapus_pelanggan' p.id_pelanggan %}">Hapus</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Belum ada data pelanggan.</td></tr>
+        {% endfor %}
+    </table>
+    <p><a href="{% url 'accounts:home' %}">Kembali</a></p>
+</body>
+</html>

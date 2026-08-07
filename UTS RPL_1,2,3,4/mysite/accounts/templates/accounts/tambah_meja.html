@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>{% if meja %}Edit{% else %}Tambah{% endif %} Meja</title>
+</head>
+<body>
+    <h1>{% if meja %}Edit Meja{% else %}Tambah Meja Baru{% endif %}</h1>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color:green;">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <table>
+            {{ form.as_table }}
+        </table>
+        <button type="submit">Simpan</button>
+    </form>
+
+    <p><a href="{% url 'accounts:daftar_meja' %}">Kembali ke Daftar Meja</a></p>
+</body>
+</html>

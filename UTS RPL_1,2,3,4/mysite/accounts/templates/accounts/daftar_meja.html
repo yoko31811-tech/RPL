@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Meja</title>
+</head>
+<body>
+    <h1>Daftar Meja</h1>
+    <p><a href="{% url 'accounts:tambah_meja' %}">+ Tambah Meja</a></p>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>ID</th><th>Nomor Meja</th><th>Kapasitas</th><th>Aksi</th>
+        </tr>
+        {% for m in meja_list %}
+        <tr>
+            <td>{{ m.id_meja }}</td>
+            <td>{{ m.nomor_meja }}</td>
+            <td>{{ m.kapasitas }}</td>
+            <td>
+                <a href="{% url 'accounts:edit_meja' m.id_meja %}">Edit</a> |
+                <a href="{% url 'accounts:hapus_meja' m.id_meja %}">Hapus</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">Belum ada data meja.</td></tr>
+        {% endfor %}
+    </table>
+    <p><a href="{% url 'accounts:home' %}">Kembali</a></p>
+</body>
+</html>

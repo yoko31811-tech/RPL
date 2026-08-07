@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Detail Pesanan</title>
+</head>
+<body>
+    <h1>Detail Pesanan #{{ pesanan.id_pesanan }}</h1>
+    <p>Pelanggan: {{ pesanan.id_pelanggan.nama }}</p>
+    <p>Meja: {{ pesanan.id_meja.nomor_meja }}</p>
+    <p>Admin: {{ pesanan.id_admin.nama }}</p>
+    <p>Tanggal: {{ pesanan.tanggal_pesan }}</p>
+    <p>Status: {{ pesanan.status_pesanan }}</p>
+    <p>Total: {{ pesanan.total }}</p>
+    <p><a href="{% url 'accounts:daftar_pesanan' %}">Kembali</a></p>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Pesanan</title>
+</head>
+<body>
+    <h1>Daftar Pesanan</h1>
+    <p><a href="{% url 'accounts:tambah_pesanan' %}">+ Tambah Pesanan</a></p>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>ID</th><th>Pelanggan</th><th>Meja</th><th>Admin</th>
+            <th>Tanggal</th><th>Status</th><th>Total</th><th>Aksi</th>
+        </tr>
+        {% for p in pesanan_list %}
+        <tr>
+            <td><a href="{% url 'accounts:detail_pesanan' p.id_pesanan %}">{{ p.id_pesanan }}</a></td>
+            <td>{{ p.id_pelanggan.nama }}</td>
+            <td>{{ p.id_meja.nomor_meja }}</td>
+            <td>{{ p.id_admin.nama }}</td>
+            <td>{{ p.tanggal_pesan }}</td>
+            <td>{{ p.status_pesanan }}</td>
+            <td>{{ p.total }}</td>
+            <td>
+                <a href="{% url 'accounts:edit_pesanan' p.id_pesanan %}">Edit</a> |
+                <a href="{% url 'accounts:hapus_pesanan' p.id_pesanan %}">Hapus</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8">Belum ada data pesanan.</td></tr>
+        {% endfor %}
+    </table>
+    <p><a href="{% url 'accounts:home' %}">Kembali</a></p>
+</body>
+</html>

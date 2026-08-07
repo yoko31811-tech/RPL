@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Daftar Admin</title>
+</head>
+<body>
+    <h1>Daftar Admin</h1>
+    <p><a href="{% url 'accounts:tambah_admin' %}">+ Tambah Admin</a></p>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>ID</th><th>Nama</th><th>Email</th><th>Aksi</th>
+        </tr>
+        {% for a in admin_list %}
+        <tr>
+            <td>{{ a.id_admin }}</td>
+            <td>{{ a.nama }}</td>
+            <td>{{ a.email }}</td>
+            <td>
+                <a href="{% url 'accounts:edit_admin' a.id_admin %}">Edit</a> |
+                <a href="{% url 'accounts:hapus_admin' a.id_admin %}">Hapus</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">Belum ada data admin.</td></tr>
+        {% endfor %}
+    </table>
+    <p><a href="{% url 'accounts:home' %}">Kembali</a></p>
+</body>
+</html>

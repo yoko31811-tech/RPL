@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hapus Pesanan</title>
+</head>
+<body>
+    <h1>Hapus Pesanan #{{ pesanan.id_pesanan }}?</h1>
+    <p>Pelanggan: {{ pesanan.id_pelanggan.nama }}</p>
+    <p>Total: {{ pesanan.total }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Ya, Hapus</button>
+    </form>
+    <p><a href="{% url 'accounts:daftar_pesanan' %}">Batal</a></p>
+</body>
+</html>
